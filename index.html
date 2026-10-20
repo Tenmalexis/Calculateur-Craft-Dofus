@@ -688,28 +688,32 @@ input::placeholder{color:#b9bdc7!important}
   <div class="section">
     <div class="section-title s-purple">▸ Équipement</div>
     <div class="equip-row">
-      <img id="equip-img" class="equip-img visible" src="./Calculateur Craft Dofus_files/11229-64.png" alt="">
+      <img id="equip-img" class="equip-img" src="https://tenmalexis.github.io/Calculateur-Craft-Dofus/" alt="">
       <span class="equip-label">Nom :</span>
       <div class="search-wrap">
         <input class="equip-input" type="text" id="equip-name" placeholder="Rechercher un item Dofus... (ex: Cape de Glourdorak)" autocomplete="off" oninput="onSearch(this.value)" onkeydown="onSearchKey(event)">
-        <div class="suggestions" id="suggestions" style="left: 563.5px; top: 229.333px; width: 613.833px;"><div class="sug-item"><img src="./Calculateur Craft Dofus_files/11229-64.png" onerror="this.style.display='none'"><span class="sug-name">Geta de Padgref</span><span class="sug-type">Bottes</span><span class="sug-lvl">Niv.196</span></div><div class="sug-item"><img src="./Calculateur Craft Dofus_files/16349-64.png" onerror="this.style.display='none'"><span class="sug-name">Coiffe de Padgref</span><span class="sug-type">Chapeau</span><span class="sug-lvl">Niv.198</span></div><div class="sug-item"><img src="./Calculateur Craft Dofus_files/9255-64.png" onerror="this.style.display='none'"><span class="sug-name">Anneau de Padgref</span><span class="sug-type">Anneau</span><span class="sug-lvl">Niv.197</span></div><div class="sug-item"><img src="./Calculateur Craft Dofus_files/77042-64.png" onerror="this.style.display='none'"><span class="sug-name">Fragment de carte de Padgref 5/5</span><span class="sug-type">Fragment de carte</span><span class="sug-lvl">Niv.130</span></div><div class="sug-item"><img src="./Calculateur Craft Dofus_files/77042-64.png" onerror="this.style.display='none'"><span class="sug-name">Fragment de carte de Padgref 4/5</span><span class="sug-type">Fragment de carte</span><span class="sug-lvl">Niv.130</span></div><div class="sug-item"><img src="./Calculateur Craft Dofus_files/77042-64.png" onerror="this.style.display='none'"><span class="sug-name">Fragment de carte de Padgref 1/5</span><span class="sug-type">Fragment de carte</span><span class="sug-lvl">Niv.130</span></div><div class="api-badge">via dofusdude</div></div>
+        <div class="suggestions" id="suggestions" style="left: 563.5px; top: 229.333px; width: 613.833px;"><div class="sug-item"><img src="./Calculateur Craft Dofus_files/11229-64.png" onerror="this.style.display='none'" style="display: none;"><span class="sug-name">Geta de Padgref</span><span class="sug-type">Bottes</span><span class="sug-lvl">Niv.196</span></div><div class="sug-item"><img src="./Calculateur Craft Dofus_files/16349-64.png" onerror="this.style.display='none'" style="display: none;"><span class="sug-name">Coiffe de Padgref</span><span class="sug-type">Chapeau</span><span class="sug-lvl">Niv.198</span></div><div class="sug-item"><img src="./Calculateur Craft Dofus_files/9255-64.png" onerror="this.style.display='none'" style="display: none;"><span class="sug-name">Anneau de Padgref</span><span class="sug-type">Anneau</span><span class="sug-lvl">Niv.197</span></div><div class="sug-item"><img src="./Calculateur Craft Dofus_files/77042-64.png" onerror="this.style.display='none'" style="display: none;"><span class="sug-name">Fragment de carte de Padgref 5/5</span><span class="sug-type">Fragment de carte</span><span class="sug-lvl">Niv.130</span></div><div class="sug-item"><img src="./Calculateur Craft Dofus_files/77042-64.png" onerror="this.style.display='none'" style="display: none;"><span class="sug-name">Fragment de carte de Padgref 4/5</span><span class="sug-type">Fragment de carte</span><span class="sug-lvl">Niv.130</span></div><div class="sug-item"><img src="./Calculateur Craft Dofus_files/77042-64.png" onerror="this.style.display='none'" style="display: none;"><span class="sug-name">Fragment de carte de Padgref 1/5</span><span class="sug-type">Fragment de carte</span><span class="sug-lvl">Niv.130</span></div><div class="api-badge">via dofusdude</div></div>
       </div>
+    </div>
+    <div class="param-row" style="padding-top:0;border:0">
+      <span class="param-label">Variante du craft <span style="font-size:11px;font-weight:400;color:#f0f1f4">(facultatif, pour distinguer plusieurs crafts identiques)</span></span>
+      <input type="text" id="craft-variante" placeholder="Ex : Ressources stock / Achat HDV" style="max-width:340px" />
     </div>
   </div>
 
-  <div class="section">
-    <div class="section-title s-red">▸ Ressources nécessaires</div>
+   <div class="section">
+     <div class="section-title s-red">▸ Ressources nécessaires</div>
     <div class="freshness-toolbar">
       <span class="freshness-help">● Fraîcheur des prix : vert ≤ 3 j · jaune ≤ 7 j · orange ≤ 14 j · rouge &gt; 14 j. Le bouton ↻ permet de confirmer qu’un prix inchangé est toujours à jour.</span>
-      <button id="freshness-filter-btn" class="freshness-filter-btn" type="button" onclick="toggleFreshnessFilter()">⏱ À actualiser (&gt; 7 j) <span id="freshness-filter-count">(8)</span></button>
+      <button id="freshness-filter-btn" class="freshness-filter-btn" type="button" onclick="toggleFreshnessFilter()">⏱ À actualiser (&gt; 7 j) <span id="freshness-filter-count"></span></button>
     </div>
     <table>
       <thead><tr><th style="width:5%"></th><th style="width:31%">Ressource</th><th style="width:15%">Qté</th><th style="width:21%">Prix unit. (k)</th><th style="width:20%">Sous-total</th><th style="width:8%"></th></tr></thead>
-      <tbody id="rows"><tr><td style="width:36px;padding:4px 6px"><img src="./Calculateur Craft Dofus_files/59630-64.png" class="res-img" onerror="this.style.display='none'"></td><td><input type="text" placeholder="Nom ressource" value="Peau d'Ouilleur" oninput="onResourceNameChange(this)"><div class="price-freshness pf-unknown" title="Aucun prix mémorisé pour cette ressource." style="display: flex;"><span class="pf-dot">●</span><span class="pf-label">Prix non vérifié</span><button class="pf-refresh" type="button" onclick="markResourcePriceFresh(this)" title="Marquer ce prix comme vérifié aujourd’hui" style="display: none;">↻</button></div></td><td><input type="number" value="47" min="0" style="width:80px;text-align:center" oninput="calc()"></td><td><input type="number" value="0" min="0" style="text-align:right" oninput="onResourcePriceChange(this)"></td><td class="subtotal">0</td><td><button class="del-btn" onclick="delRow(this)">×</button></td></tr><tr><td style="width:36px;padding:4px 6px"><img src="./Calculateur Craft Dofus_files/15904-64.png" class="res-img" onerror="this.style.display='none'"></td><td><input type="text" placeholder="Nom ressource" value="Pagne de Trantroa" oninput="onResourceNameChange(this)"><div class="price-freshness pf-unknown" title="Aucun prix mémorisé pour cette ressource." style="display: flex;"><span class="pf-dot">●</span><span class="pf-label">Prix non vérifié</span><button class="pf-refresh" type="button" onclick="markResourcePriceFresh(this)" title="Marquer ce prix comme vérifié aujourd’hui" style="display: none;">↻</button></div></td><td><input type="number" value="61" min="0" style="width:80px;text-align:center" oninput="calc()"></td><td><input type="number" value="0" min="0" style="text-align:right" oninput="onResourcePriceChange(this)"></td><td class="subtotal">0</td><td><button class="del-btn" onclick="delRow(this)">×</button></td></tr><tr><td style="width:36px;padding:4px 6px"><img src="./Calculateur Craft Dofus_files/55019-64.png" class="res-img" onerror="this.style.display='none'"></td><td><input type="text" placeholder="Nom ressource" value="Étoffe du Roissingue" oninput="onResourceNameChange(this)"><div class="price-freshness pf-unknown" title="Aucun prix mémorisé pour cette ressource." style="display: flex;"><span class="pf-dot">●</span><span class="pf-label">Prix non vérifié</span><button class="pf-refresh" type="button" onclick="markResourcePriceFresh(this)" title="Marquer ce prix comme vérifié aujourd’hui" style="display: none;">↻</button></div></td><td><input type="number" value="25" min="0" style="width:80px;text-align:center" oninput="calc()"></td><td><input type="number" value="0" min="0" style="text-align:right" oninput="onResourcePriceChange(this)"></td><td class="subtotal">0</td><td><button class="del-btn" onclick="delRow(this)">×</button></td></tr><tr><td style="width:36px;padding:4px 6px"><img src="./Calculateur Craft Dofus_files/15901-64.png" class="res-img" onerror="this.style.display='none'"></td><td><input type="text" placeholder="Nom ressource" value="Corne de XLII" oninput="onResourceNameChange(this)"><div class="price-freshness pf-unknown" title="Aucun prix mémorisé pour cette ressource." style="display: flex;"><span class="pf-dot">●</span><span class="pf-label">Prix non vérifié</span><button class="pf-refresh" type="button" onclick="markResourcePriceFresh(this)" title="Marquer ce prix comme vérifié aujourd’hui" style="display: none;">↻</button></div></td><td><input type="number" value="3" min="0" style="width:80px;text-align:center" oninput="calc()"></td><td><input type="number" value="0" min="0" style="text-align:right" oninput="onResourcePriceChange(this)"></td><td class="subtotal">0</td><td><button class="del-btn" onclick="delRow(this)">×</button></td></tr><tr><td style="width:36px;padding:4px 6px"><img src="./Calculateur Craft Dofus_files/15762-64.png" class="res-img" onerror="this.style.display='none'"></td><td><input type="text" placeholder="Nom ressource" value="Encre du Kralamoure géant" oninput="onResourceNameChange(this)"><div class="price-freshness pf-unknown" title="Aucun prix mémorisé pour cette ressource." style="display: flex;"><span class="pf-dot">●</span><span class="pf-label">Prix non vérifié</span><button class="pf-refresh" type="button" onclick="markResourcePriceFresh(this)" title="Marquer ce prix comme vérifié aujourd’hui" style="display: none;">↻</button></div></td><td><input type="number" value="1" min="0" style="width:80px;text-align:center" oninput="calc()"></td><td><input type="number" value="0" min="0" style="text-align:right" oninput="onResourcePriceChange(this)"></td><td class="subtotal">0</td><td><button class="del-btn" onclick="delRow(this)">×</button></td></tr><tr><td style="width:36px;padding:4px 6px"><img src="./Calculateur Craft Dofus_files/50708-64.png" class="res-img" onerror="this.style.display='none'"></td><td><input type="text" placeholder="Nom ressource" value="Eclat temporel" oninput="onResourceNameChange(this)"><div class="price-freshness pf-unknown" title="Aucun prix mémorisé pour cette ressource." style="display: flex;"><span class="pf-dot">●</span><span class="pf-label">Prix non vérifié</span><button class="pf-refresh" type="button" onclick="markResourcePriceFresh(this)" title="Marquer ce prix comme vérifié aujourd’hui" style="display: none;">↻</button></div></td><td><input type="number" value="1" min="0" style="width:80px;text-align:center" oninput="calc()"></td><td><input type="number" value="0" min="0" style="text-align:right" oninput="onResourcePriceChange(this)"></td><td class="subtotal">0</td><td><button class="del-btn" onclick="delRow(this)">×</button></td></tr><tr><td style="width:36px;padding:4px 6px"><img src="./Calculateur Craft Dofus_files/177003-64.png" class="res-img" onerror="this.style.display='none'"></td><td><input type="text" placeholder="Nom ressource" value="Substrat de Sylve" oninput="onResourceNameChange(this)"><div class="price-freshness pf-unknown" title="Ancien prix mémorisé avant l’ajout du suivi des dates. Clique sur ↻ pour le confirmer." style="display: flex;"><span class="pf-dot">●</span><span class="pf-label">Date de MAJ inconnue</span><button class="pf-refresh" type="button" onclick="markResourcePriceFresh(this)" title="Marquer ce prix comme vérifié aujourd’hui" style="display: inline-block;">↻</button></div></td><td><input type="number" value="1" min="0" style="width:80px;text-align:center" oninput="calc()"></td><td><input type="number" value="63760" min="0" style="text-align:right" oninput="onResourcePriceChange(this)"></td><td class="subtotal">63 760</td><td><button class="del-btn" onclick="delRow(this)">×</button></td></tr><tr><td style="width:36px;padding:4px 6px"><img src="./Calculateur Craft Dofus_files/50718-64.png" class="res-img" onerror="this.style.display='none'"></td><td><input type="text" placeholder="Nom ressource" value="Pépite" oninput="onResourceNameChange(this)"><div class="price-freshness pf-stale" title="18/09/2026 11:22:10" style="display: flex;"><span class="pf-dot">●</span><span class="pf-label">MAJ il y a 20 j</span><button class="pf-refresh" type="button" onclick="markResourcePriceFresh(this)" title="Marquer ce prix comme vérifié aujourd’hui" style="display: inline-block;">↻</button></div></td><td><input type="number" value="1500" min="0" style="width:80px;text-align:center" oninput="calc()"></td><td><input type="number" value="30" min="0" style="text-align:right" oninput="onResourcePriceChange(this)"></td><td class="subtotal">45 000</td><td><button class="del-btn" onclick="delRow(this)">×</button></td></tr></tbody>
+      <tbody id="rows"><tr><td style="width:36px;padding:4px 6px"><div style="width:28px"></div></td><td><input type="text" placeholder="Nom ressource" value="" oninput="onResourceNameChange(this)"><div class="price-freshness" style="display: none;"><span class="pf-dot">●</span><span class="pf-label"></span><button class="pf-refresh" type="button" onclick="markResourcePriceFresh(this)" title="Marquer ce prix comme vérifié aujourd’hui">↻</button></div></td><td><input type="number" value="1" min="0" style="width:80px;text-align:center" oninput="calc()"></td><td><input type="number" value="0" min="0" style="text-align:right" oninput="onResourcePriceChange(this)"></td><td class="subtotal">0</td><td><button class="del-btn" onclick="delRow(this)">×</button></td></tr><tr><td style="width:36px;padding:4px 6px"><div style="width:28px"></div></td><td><input type="text" placeholder="Nom ressource" value="" oninput="onResourceNameChange(this)"><div class="price-freshness" style="display: none;"><span class="pf-dot">●</span><span class="pf-label"></span><button class="pf-refresh" type="button" onclick="markResourcePriceFresh(this)" title="Marquer ce prix comme vérifié aujourd’hui">↻</button></div></td><td><input type="number" value="1" min="0" style="width:80px;text-align:center" oninput="calc()"></td><td><input type="number" value="0" min="0" style="text-align:right" oninput="onResourcePriceChange(this)"></td><td class="subtotal">0</td><td><button class="del-btn" onclick="delRow(this)">×</button></td></tr><tr><td style="width:36px;padding:4px 6px"><div style="width:28px"></div></td><td><input type="text" placeholder="Nom ressource" value="" oninput="onResourceNameChange(this)"><div class="price-freshness" style="display: none;"><span class="pf-dot">●</span><span class="pf-label"></span><button class="pf-refresh" type="button" onclick="markResourcePriceFresh(this)" title="Marquer ce prix comme vérifié aujourd’hui">↻</button></div></td><td><input type="number" value="1" min="0" style="width:80px;text-align:center" oninput="calc()"></td><td><input type="number" value="0" min="0" style="text-align:right" oninput="onResourcePriceChange(this)"></td><td class="subtotal">0</td><td><button class="del-btn" onclick="delRow(this)">×</button></td></tr><tr><td style="width:36px;padding:4px 6px"><div style="width:28px"></div></td><td><input type="text" placeholder="Nom ressource" value="" oninput="onResourceNameChange(this)"><div class="price-freshness" style="display: none;"><span class="pf-dot">●</span><span class="pf-label"></span><button class="pf-refresh" type="button" onclick="markResourcePriceFresh(this)" title="Marquer ce prix comme vérifié aujourd’hui">↻</button></div></td><td><input type="number" value="1" min="0" style="width:80px;text-align:center" oninput="calc()"></td><td><input type="number" value="0" min="0" style="text-align:right" oninput="onResourcePriceChange(this)"></td><td class="subtotal">0</td><td><button class="del-btn" onclick="delRow(this)">×</button></td></tr><tr><td style="width:36px;padding:4px 6px"><div style="width:28px"></div></td><td><input type="text" placeholder="Nom ressource" value="" oninput="onResourceNameChange(this)"><div class="price-freshness" style="display: none;"><span class="pf-dot">●</span><span class="pf-label"></span><button class="pf-refresh" type="button" onclick="markResourcePriceFresh(this)" title="Marquer ce prix comme vérifié aujourd’hui">↻</button></div></td><td><input type="number" value="1" min="0" style="width:80px;text-align:center" oninput="calc()"></td><td><input type="number" value="0" min="0" style="text-align:right" oninput="onResourcePriceChange(this)"></td><td class="subtotal">0</td><td><button class="del-btn" onclick="delRow(this)">×</button></td></tr><tr><td style="width:36px;padding:4px 6px"><div style="width:28px"></div></td><td><input type="text" placeholder="Nom ressource" value="" oninput="onResourceNameChange(this)"><div class="price-freshness" style="display: none;"><span class="pf-dot">●</span><span class="pf-label"></span><button class="pf-refresh" type="button" onclick="markResourcePriceFresh(this)" title="Marquer ce prix comme vérifié aujourd’hui">↻</button></div></td><td><input type="number" value="1" min="0" style="width:80px;text-align:center" oninput="calc()"></td><td><input type="number" value="0" min="0" style="text-align:right" oninput="onResourcePriceChange(this)"></td><td class="subtotal">0</td><td><button class="del-btn" onclick="delRow(this)">×</button></td></tr><tr><td style="width:36px;padding:4px 6px"><div style="width:28px"></div></td><td><input type="text" placeholder="Nom ressource" value="" oninput="onResourceNameChange(this)"><div class="price-freshness" style="display: none;"><span class="pf-dot">●</span><span class="pf-label"></span><button class="pf-refresh" type="button" onclick="markResourcePriceFresh(this)" title="Marquer ce prix comme vérifié aujourd’hui">↻</button></div></td><td><input type="number" value="1" min="0" style="width:80px;text-align:center" oninput="calc()"></td><td><input type="number" value="0" min="0" style="text-align:right" oninput="onResourcePriceChange(this)"></td><td class="subtotal">0</td><td><button class="del-btn" onclick="delRow(this)">×</button></td></tr><tr><td style="width:36px;padding:4px 6px"><div style="width:28px"></div></td><td><input type="text" placeholder="Nom ressource" value="" oninput="onResourceNameChange(this)"><div class="price-freshness" style="display: none;"><span class="pf-dot">●</span><span class="pf-label"></span><button class="pf-refresh" type="button" onclick="markResourcePriceFresh(this)" title="Marquer ce prix comme vérifié aujourd’hui">↻</button></div></td><td><input type="number" value="1" min="0" style="width:80px;text-align:center" oninput="calc()"></td><td><input type="number" value="0" min="0" style="text-align:right" oninput="onResourcePriceChange(this)"></td><td class="subtotal">0</td><td><button class="del-btn" onclick="delRow(this)">×</button></td></tr></tbody>
       <tfoot>
         <tr class="total-row">
           <td colspan="3" style="text-align:right;padding:9px 12px">Coût total de craft</td>
-          <td style="text-align:right" id="total-cout">108 760</td>
+          <td style="text-align:right" id="total-cout">0</td>
           <td></td>
         </tr>
       </tfoot>
@@ -730,14 +734,20 @@ input::placeholder{color:#b9bdc7!important}
       <span class="param-label">📊 Ventes sur 30 jours (Cours du marché)</span>
       <input class="param-input" type="number" id="ventes-30j" min="0" step="1" placeholder="Ex : 350" oninput="calc()">
       <span class="param-unit">ventes</span>
-      <span class="param-val" id="ventes-30j-avis">Non renseigné</span>
+      <span class="param-val" id="ventes-30j-avis" style="color: rgb(255, 255, 255);">Non renseigné</span>
     </div>
-  </div>
+    <div class="param-row">
+      <span class="param-label">💎 Coût des runes FM <span style="font-size:11px;font-weight:400">(facultatif)</span></span>
+      <input class="param-input" type="number" id="cout-runes" value="" min="0" step="1" placeholder="Ex : 250000" oninput="calc()">
+      <span class="param-unit">kamas</span>
+      <span class="param-val" id="runes-detail">Non renseigné</span>
+    </div>
+   </div>
 
-<div class="section">
-    <div class="section-title s-dark">▸ Résultats</div>
+ <div class="section">
+     <div class="section-title s-dark">▸ Résultats</div>
     <div class="metrics">
-      <div class="metric"><div class="ml">Coût craft</div><div class="mv" id="r-cout">108 760</div></div>
+      <div class="metric"><div class="ml">Coût craft (ressources)</div><div class="mv" id="r-cout">0</div><div style="font-size:12px;margin-top:7px;color:#f0f1f4">Runes FM : <span id="r-runes">0 k</span></div><div style="font-size:13px;font-weight:700;margin-top:4px;color:#f4b400">Coût de revient total : <span id="r-cout-total">0 k</span></div></div>
       <div class="metric"><div class="ml">HDV</div><div class="mv" style="font-size:20px;color:#e8e9ed">Taxe 2%</div></div>
     </div>
     <div style="padding:0 18px 8px">
@@ -745,12 +755,12 @@ input::placeholder{color:#b9bdc7!important}
         <div style="background:#12122a;border:1px solid #2a2a4a;border-radius:8px;padding:14px 18px">
           <div style="font-size:16px;font-weight:700;color:#f39c12;margin-bottom:10px">✨ PRIX DE VENTE HDV</div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:7px"><span style="font-size:14px;color:#e8e9ed;font-weight:500">Net après taxe</span><span style="font-size:16px;font-weight:700;color:#e8e9ed" id="r-net-vendeur">0 k</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:7px"><span style="font-size:14px;color:#e8e9ed;font-weight:500">Profit</span><span style="font-size:16px;font-weight:700;color:#e74c3c" id="r-profit-vendeur">-108 760 k</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:14px;color:#e8e9ed;font-weight:500">Rentabilité</span><span style="font-size:16px;font-weight:700;color:#e74c3c" id="r-pct-vendeur">-100.0%</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:7px"><span style="font-size:14px;color:#e8e9ed;font-weight:500">Profit</span><span style="font-size: 16px; font-weight: 700; color: rgb(46, 204, 113);" id="r-profit-vendeur">+0 k</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:14px;color:#e8e9ed;font-weight:500">Rentabilité</span><span style="font-size: 16px; font-weight: 700; color: rgb(255, 255, 255);" id="r-pct-vendeur">—</span></div>
         </div>
       </div>
     </div>
-    <div class="verdict v-ko" id="verdict" style="">✗  PAS RENTABLE — Craft déconseillé</div>
+    <div class="verdict v-neutral" id="verdict" style="">— Renseigne le coût et le prix de vente —</div>
     <div class="actions">
       <button class="btn btn-save" onclick="saveData()">💾 Sauvegarder ce craft</button>
       <button class="btn" onclick="resetForm()">↺ Nouvel item</button>
@@ -763,7 +773,7 @@ input::placeholder{color:#b9bdc7!important}
     <div style="padding:10px 18px 0;border-bottom:1px solid #2a2a4a">
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">
         <span style="font-size:11px;color:#666;white-space:nowrap">📁 Dossiers :</span>
-        <div id="dossiers-tabs" style="display:flex;gap:4px;flex-wrap:wrap;flex:1"><button class="dossier-btn dossier-btn-all dossier-btn-active" onclick="setDossierActif(null)" ondragover="allowDossierDrop(event)" ondragleave="clearDossierDrop(event)" ondrop="handleDossierDrop(event,null)" title="Glisser un craft ici pour le retirer de son dossier">📂 Tous</button><button class="dossier-btn " onclick="setDossierActif(1789741663622)" ondragover="allowDossierDrop(event)" ondragleave="clearDossierDrop(event)" ondrop="handleDossierDrop(event,1789741663622)" title="Glisser un craft dans Trophée MàJ 3.7">📁 Trophée MàJ 3.7 <span style="font-size:10px;opacity:0.6">0</span></button></div>
+        <div id="dossiers-tabs" style="display:flex;gap:4px;flex-wrap:wrap;flex:1"><button class="dossier-btn dossier-btn-all dossier-btn-active" onclick="setDossierActif(null)" ondragover="allowDossierDrop(event)" ondragleave="clearDossierDrop(event)" ondrop="handleDossierDrop(event,null)" title="Glisser un craft ici pour le retirer de son dossier">📂 Tous</button><span class="dossier-tab-wrap"><button class="dossier-btn " onclick="setDossierActif(1789741663622)" ondragover="allowDossierDrop(event)" ondragleave="clearDossierDrop(event)" ondrop="handleDossierDrop(event,1789741663622)" title="Glisser un craft dans ce dossier">📁 Trophée MàJ 3.7 <span style="font-size:10px;opacity:0.85">0</span></button><button type="button" class="dossier-delete" onclick="supprimerDossier(1789741663622)" title="Supprimer ce dossier" aria-label="Supprimer le dossier Trophée MàJ 3.7">×</button></span></div>
         <button onclick="openModalNouveauDossier()" style="padding:4px 10px;border-radius:6px;font-size:11px;font-weight:bold;cursor:pointer;border:1px solid #4a235a;background:#1a0a2a;color:#9b59b6;font-family:Arial,sans-serif;white-space:nowrap">+ Nouveau dossier</button>
       </div>
     </div>
@@ -1104,8 +1114,13 @@ function calc(){
   const TAXE=0.02;
   const hdvV=parseFloat(document.getElementById('hdv-vendeur').value)||0;
   const netV=hdvV*(1-TAXE);
-  const profitV=netV-cout;
-  const pctV=cout>0?(profitV/cout*100):null;
+  const runes=Math.max(0,parseFloat(document.getElementById('cout-runes').value)||0);
+  const coutTotal=cout+runes;
+  const profitV=netV-coutTotal;
+  const pctV=coutTotal>0?(profitV/coutTotal*100):null;
+  document.getElementById('r-runes').textContent=fmt(runes)+' k';
+  document.getElementById('r-cout-total').textContent=fmt(coutTotal)+' k';
+  document.getElementById('runes-detail').textContent=runes>0?'Ajouté au coût de revient':'Non renseigné';
   document.getElementById('total-cout').textContent=fmt(cout);
   document.getElementById('apres-taxe-vendeur').textContent='Net : '+fmt(netV)+' k';
   document.getElementById('r-cout').textContent=fmt(cout);
@@ -1138,6 +1153,8 @@ function resetForm(){
   document.getElementById('rows').innerHTML='';
   for(let i=0;i<8;i++)addRow();
   document.getElementById('ventes-30j').value='';
+  document.getElementById('craft-variante').value='';
+  document.getElementById('cout-runes').value='';
   document.getElementById('hdv-vendeur').value=0;
   calc();
   document.getElementById('equip-name').focus();
@@ -1151,18 +1168,18 @@ function saveData(){
   if(rows.length===0){alert('Rien à sauvegarder.');return;}
   const hdv=parseFloat(document.getElementById('hdv-vendeur').value)||0;
   const taxe=2;
-  const cout=rows.reduce((s,r)=>s+r.qty*r.prix,0);
-  const net=hdv*(1-taxe/100);
-  const profit=net-cout;
-  const existing=saves.findIndex(x=>x.name===equipName);
-  const hdvV=hdv;
+  const cout=rows.reduce((sum,r)=>sum+r.qty*r.prix,0);
+  const runes=Math.max(0,parseFloat(document.getElementById('cout-runes').value)||0);
+  const profit=hdv*(1-taxe/100)-cout-runes;
   const ventes30j=document.getElementById('ventes-30j').value.trim()===''?null:Number(document.getElementById('ventes-30j').value);
+  const variante=document.getElementById('craft-variante').value.trim();
   const equipImg=document.getElementById('equip-img');
   const equipImgSrc=equipImg.classList.contains('visible')?equipImg.src:'';
-  const dossierId=existing>=0?saves[existing].dossierId:undefined;
-  const save={id:existing>=0?saves[existing].id:Date.now(),name:equipName,equipImg:equipImgSrc,rows,hdv,hdvV,ventes30j,taxe,profit,date:new Date().toLocaleDateString('fr-FR'),updatedAt:Date.now()};
-  if(dossierId!==undefined)save.dossierId=dossierId;
-  if(existing>=0){saves[existing]=save;}else{saves.unshift(save);}
+  // Chaque clic crée une sauvegarde indépendante, y compris pour un même équipement.
+  const id=Date.now()*1000+Math.floor(Math.random()*1000);
+  const save={id,name:equipName,variante,equipImg:equipImgSrc,rows,hdv,hdvV:hdv,ventes30j,taxe,runes,profit,date:new Date().toLocaleDateString('fr-FR'),updatedAt:Date.now()};
+  if(dossierActif!==null)save.dossierId=dossierActif;
+  saves.unshift(save);
   localStorage.setItem('dofus_craft_saves',JSON.stringify(saves));
   renderSaves();
   showToast('✓ "'+equipName+'" sauvegardé !');
@@ -1179,6 +1196,8 @@ function loadSave(id){
   s.rows.forEach(r=>addRow(r.name,r.qty,r.prix,r.img||''));
   document.getElementById('hdv-vendeur').value=s.hdvV??s.hdv??0;
   document.getElementById('ventes-30j').value=s.ventes30j??'';
+  document.getElementById('craft-variante').value=s.variante??'';
+  document.getElementById('cout-runes').value=s.runes??'';
   calc();
 }
 
@@ -1328,6 +1347,7 @@ function assignerDossier(saveId,dossierId){
   showToast(dossierId?`📁 Déplacé dans "${dname}"`:'✓ Retiré du dossier','#c39bd3','#1a0a2a','#9b59b6');
 }
 
+function escapeCraftHtml(str){return String(str??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 // ========== RENDER SAUVEGARDES (version unique et complète) ==========
 function renderSaves(){
   renderDossiersTabs();
@@ -1344,8 +1364,8 @@ function renderSaves(){
     sorted.sort((a,b)=>{const cmp=a.name.localeCompare(b.name,'fr',{sensitivity:'base'});return savesSortDir==='asc'?cmp:-cmp;});
   }else if(savesSortOrder==='rentabilite'){
     sorted.sort((a,b)=>{
-      const coutA=a.rows?a.rows.reduce((acc,r)=>acc+(r.qty*r.prix),0):0;
-      const coutB=b.rows?b.rows.reduce((acc,r)=>acc+(r.qty*r.prix),0):0;
+      const coutA=(a.rows?a.rows.reduce((acc,r)=>acc+(r.qty*r.prix),0):0)+(a.runes||0);
+      const coutB=(b.rows?b.rows.reduce((acc,r)=>acc+(r.qty*r.prix),0):0)+(b.runes||0);
       const pctA=coutA>0?(a.profit/coutA*100):-Infinity;
       const pctB=coutB>0?(b.profit/coutB*100):-Infinity;
       return savesSortDir==='desc'?(pctB-pctA):(pctA-pctB);
@@ -1353,18 +1373,18 @@ function renderSaves(){
   }
   if(sorted.length===0){el.innerHTML='<p class="no-saves" style="padding:6px 0">Aucun craft dans ce dossier.</p>';return;}
   el.innerHTML=sorted.map(s=>{
-    const cout=s.rows?s.rows.reduce((acc,r)=>acc+(r.qty*r.prix),0):0;
+    const cout=(s.rows?s.rows.reduce((acc,r)=>acc+(r.qty*r.prix),0):0)+(s.runes||0);
     const pct=(cout>0)?((s.profit/cout)*100):null;
     const pctStr=pct!==null?` (${pct>=0?'+':''}${pct.toFixed(1)}%)`:'';
     const imgHtml=s.equipImg?`<img class="si-img" src="${s.equipImg}" onerror="this.style.display='none'" />`:`<div class="si-img-placeholder"></div>`;
     const dossierBadge=s.dossierId?(()=>{const d=dossiers.find(x=>x.id===s.dossierId);return d?`<span style="font-size:9px;color:#9b59b6;background:#1a0a2a;border:1px solid #4a235a;border-radius:4px;padding:1px 5px;margin-left:4px">📁 ${d.name}</span>`:''})():'';
-    return `<div class="save-item" draggable="true" ondragstart="handleCraftDragStart(event,${s.id})" ondragend="handleCraftDragEnd(event)">${imgHtml}<span class="si-name">${s.name}${dossierBadge}</span><span class="si-date">${s.date}</span><span class="si-profit ${s.profit>=0?'pos':'neg'}">${s.profit>=0?'+':''}${fmt(s.profit)} k${pctStr}</span><button class="si-load" onclick="loadSave(${s.id})" title="Charger">Charger</button><button onclick="deplacerCraft(${s.id})" title="Déplacer dans un dossier" style="background:none;border:none;color:#4a235a;cursor:pointer;font-size:14px;padding:0 4px" onmouseover="this.style.color='#9b59b6'" onmouseout="this.style.color='#4a235a'">📁</button><button class="si-del" onclick="deleteSave(${s.id})" title="Supprimer">×</button></div>`;
+    return `<div class="save-item" draggable="true" ondragstart="handleCraftDragStart(event,${s.id})" ondragend="handleCraftDragEnd(event)">${imgHtml}<span class="si-name">${escapeCraftHtml(s.name)}${s.variante?` <span style="font-weight:400;color:#f4b400">— ${escapeCraftHtml(s.variante)}</span>`:''}${dossierBadge}</span><span class="si-date">${s.date}</span><span class="si-profit ${s.profit>=0?'pos':'neg'}">${s.profit>=0?'+':''}${fmt(s.profit)} k${pctStr}</span><button class="si-load" onclick="loadSave(${s.id})" title="Charger">Charger</button><button onclick="deplacerCraft(${s.id})" title="Déplacer dans un dossier" style="background:none;border:none;color:#4a235a;cursor:pointer;font-size:14px;padding:0 4px" onmouseover="this.style.color='#9b59b6'" onmouseout="this.style.color='#4a235a'">📁</button><button class="si-del" onclick="deleteSave(${s.id})" title="Supprimer">×</button></div>`;
   }).join('');
 }
 
 // ========== EXPORT / IMPORT ==========
 function exportSaves(){
-  const backup={version:3,exportedAt:new Date().toISOString(),saves,dossiers,histoVentes,resourcePrices};
+  const backup={version:4,exportedAt:new Date().toISOString(),saves,dossiers,histoVentes,ventesEnCours,resourcePrices};
   if(saves.length===0&&histoVentes.length===0){showToast('⚠ Aucune donnée à exporter','#f39c12','#2a1a00','#f39c12');return;}
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
   const a=document.createElement('a');
@@ -1381,14 +1401,15 @@ function importSaves(input){
     try{
       const data=JSON.parse(e.target.result);
       if(data&&Number(data.version)>=2&&!Array.isArray(data)){
-        if(Array.isArray(data.saves)){data.saves.forEach(s=>{const ex=saves.findIndex(x=>x.id===s.id||x.name===s.name);if(ex>=0){saves[ex]=s;}else{saves.unshift(s);}});localStorage.setItem('dofus_craft_saves',JSON.stringify(saves));}
+        if(Array.isArray(data.saves)){data.saves.forEach(s=>{const ex=saves.findIndex(x=>x.id===s.id);if(ex>=0){saves[ex]=s;}else{saves.unshift(s);}});localStorage.setItem('dofus_craft_saves',JSON.stringify(saves));}
         if(Array.isArray(data.dossiers)){data.dossiers.forEach(d=>{if(!dossiers.find(x=>x.id===d.id))dossiers.push(d);});saveDossiers();}
+        if(Array.isArray(data.ventesEnCours)){data.ventesEnCours.forEach(v=>{if(!ventesEnCours.some(x=>x.id===v.id))ventesEnCours.unshift(v);});localStorage.setItem('dofus_ventes_en_cours',JSON.stringify(ventesEnCours));}
         if(Array.isArray(data.histoVentes)){data.histoVentes.forEach(h=>{if(!histoVentes.find(x=>x.id===h.id))histoVentes.unshift(h);});localStorage.setItem('dofus_histo_ventes',JSON.stringify(histoVentes));}
         if(data.resourcePrices&&typeof data.resourcePrices==='object'){Object.assign(resourcePrices,data.resourcePrices);localStorage.setItem('dofus_resource_prices',JSON.stringify(resourcePrices));}
         renderSaves();
         showToast(`✅ Importé : ${data.saves?.length||0} craft(s), ${data.histoVentes?.length||0} vente(s), ${data.dossiers?.length||0} dossier(s)`);
       }else if(Array.isArray(data)){
-        data.forEach(s=>{const ex=saves.findIndex(x=>x.name===s.name);if(ex>=0){saves[ex]=s;}else{saves.unshift(s);}});
+        data.forEach(s=>{const ex=saves.findIndex(x=>x.id===s.id);if(ex>=0){saves[ex]=s;}else{saves.unshift(s);}});
         localStorage.setItem('dofus_craft_saves',JSON.stringify(saves));
         renderSaves();showToast(`✅ ${data.length} craft(s) importé(s) (format ancien)`);
       }else{showToast('⚠ Fichier invalide','#e74c3c','#2a1010','#c0392b');}
@@ -1421,11 +1442,13 @@ function mettreEnVente(){
   const hdvV=parseFloat(document.getElementById('hdv-vendeur').value)||0;
   if(hdvV<=0){alert('Entre le prix de vente final avant de mettre en vente.');return;}
   const rows=getRows().filter(r=>r.name||r.prix>0);
-  const cout=rows.reduce((s,r)=>s+r.qty*r.prix,0);
+  const coutCraft=rows.reduce((s,r)=>s+r.qty*r.prix,0);
+  const runes=Math.max(0,parseFloat(document.getElementById('cout-runes').value)||0);
+  const cout=coutCraft+runes;
   const TAXE=0.02;const net=hdvV*(1-TAXE);const profit=net-cout;const pct=cout>0?(profit/cout*100):null;
   const equipImgEl=document.getElementById('equip-img');
   const equipImgSrc=equipImgEl.classList.contains('visible')?equipImgEl.src:'';
-  const entry={id:Date.now(),dateDebut:new Date().toLocaleDateString('fr-FR'),ts:Date.now(),name:equipName,equipImg:equipImgSrc,prixVente:hdvV,cout,rows:rows.map(r=>({...r})),profit,pct};
+  const entry={id:Date.now(),dateDebut:new Date().toLocaleDateString('fr-FR'),ts:Date.now(),name:equipName,equipImg:equipImgSrc,prixVente:hdvV,cout,coutCraft,runes,rows:rows.map(r=>({...r})),profit,pct};
   ventesEnCours.unshift(entry);
   localStorage.setItem('dofus_ventes_en_cours',JSON.stringify(ventesEnCours));
   showToast('\uD83C\uDFF7\uFE0F "'+equipName+'" mis en vente !');
@@ -1438,16 +1461,16 @@ function renderVentes(){
   if(ventesEnCours.length===0){el.innerHTML='<div style="color:#555;font-size:12px;font-style:italic;padding:12px 0">Aucune vente en cours. Utilisez "Mettre en vente" dans le Calculateur.</div>';return;}
   el.innerHTML=ventesEnCours.map(v=>{
     const imgHtml=v.equipImg?`<img src="${v.equipImg}" style="width:40px;height:40px;object-fit:contain;border-radius:6px;background:#0f0f1a;border:1px solid #2a2a4a;flex-shrink:0" onerror="this.style.display='none'">`:`<div style="width:40px;height:40px;border-radius:6px;background:#12122a;border:1px solid #2a2a4a;flex-shrink:0"></div>`;
-    const pctStr=v.pct!==null?`${v.pct>=0?'+':''}${v.pct.toFixed(1)}%`:'--';
+    const pctStr=v.pct!=null?`${v.pct>=0?'+':''}${v.pct.toFixed(1)}%`:'--';
     const pctColor=v.pct===null?'#555':(v.pct>=0?'#2ecc71':'#e74c3c');
     const profitColor=v.profit>=0?'#2ecc71':'#e74c3c';
     return `<div style="display:flex;align-items:center;gap:10px;padding:12px;background:#12122a;border-radius:8px;margin-bottom:8px;border:1px solid #2a2a4a">
       ${imgHtml}
       <div style="flex:1;min-width:0">
         <div style="font-size:14px;font-weight:bold;color:#e0e0e0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${v.name}</div>
-        <div style="font-size:11px;color:#555;margin-top:2px">Mis en vente le ${v.dateDebut} &middot; Cout craft fige : ${fmt(v.cout)} k</div>
+        <div style="font-size:11px;color:#f0f1f4;margin-top:2px">Mis en vente le ${v.dateDebut} &middot; Craft : ${fmt(v.coutCraft??(v.cout-(v.runes||0)))} k${v.runes?' · Runes FM : '+fmt(v.runes)+' k':''} · Coût total : ${fmt(v.cout)} k</div>
         <div style="font-size:12px;margin-top:4px">
-          <span style="color:#f39c12">Prix : ${fmt(v.prixVente)} k</span>
+          <span style="color:#f39c12">Prix HDV : </span><input type="number" min="1" step="1" value="${v.prixVente}" aria-label="Modifier le prix HDV de ${escapeCraftHtml(v.name)}" title="Modifier le prix de vente en cours (Entrée ou sortie du champ pour enregistrer)" onchange="modifierPrixVente(${v.id},this.value)" onkeydown="if(event.key==='Enter')this.blur()" style="display:inline-block;width:132px;padding:5px 7px;font-weight:bold;border-color:#f4b400!important;color:#f4b400!important"> <span style="color:#f39c12">k</span>
           <span style="color:#555;margin:0 6px">|</span>
           <span style="color:${profitColor}">Profit : ${v.profit>=0?'+':''}${fmt(v.profit)} k</span>
           <span style="color:#555;margin:0 6px">|</span>
@@ -1460,6 +1483,18 @@ function renderVentes(){
       </div>
     </div>`;
   }).join('');
+}
+
+function modifierPrixVente(id,nouveauPrix){
+  const v=ventesEnCours.find(x=>x.id===id);if(!v)return;
+  const prix=Number(nouveauPrix);
+  if(!Number.isFinite(prix)||prix<=0){showToast('⚠ Prix de vente invalide','#f39c12','#2a1a00','#f39c12');renderVentes();return;}
+  v.prixVente=prix;
+  v.profit=prix*0.98-v.cout;
+  v.pct=v.cout>0?v.profit/v.cout*100:null;
+  localStorage.setItem('dofus_ventes_en_cours',JSON.stringify(ventesEnCours));
+  renderVentes();
+  showToast('✓ Prix HDV mis à jour, vente toujours en cours');
 }
 
 function venduClicked(id){
@@ -1489,7 +1524,7 @@ function confirmerVendu(id){
   const commentaire=(document.getElementById('modal-commentaire-vendu')?.value||'').trim();
   document.getElementById('modal-vendu')?.remove();
   const TAXE=0.02;const net=prixFinal*(1-TAXE);const profit=net-v.cout;const pct=v.cout>0?(profit/v.cout*100):null;
-  const entry={id:Date.now(),date:new Date().toLocaleDateString('fr-FR'),ts:Date.now(),name:v.name,equipImg:v.equipImg,commentaire,prixVente:prixFinal,cout:v.cout,profit,pct};
+  const entry={id:Date.now(),date:new Date().toLocaleDateString('fr-FR'),ts:Date.now(),name:v.name,equipImg:v.equipImg,commentaire,prixVente:prixFinal,cout:v.cout,coutCraft:v.coutCraft??v.cout-(v.runes||0),runes:v.runes||0,profit,pct};
   histoVentes.unshift(entry);localStorage.setItem('dofus_histo_ventes',JSON.stringify(histoVentes));
   ventesEnCours=ventesEnCours.filter(x=>x.id!==id);localStorage.setItem('dofus_ventes_en_cours',JSON.stringify(ventesEnCours));
   showToast('OK Vente de "'+v.name+'" enregistree dans l\'historique !');
@@ -1732,6 +1767,7 @@ renderSaves();
 updateAllFreshnessUi();
 
 </script>
+
 
 
 
