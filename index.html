@@ -1549,8 +1549,8 @@ function venduClicked(id){
     <label style="font-size:12px;color:#aaa;display:block;margin-bottom:6px">Prix de vente final <span style="color:#555">(laisser vide = conserver le dernier prix saisi)</span></label>
     <input id="modal-prix-final" type="number" placeholder="${v.prixVente}" value="${v.prixVente}" style="width:100%;background:#0f0f1a;border:1px solid #333;border-radius:6px;padding:8px 10px;font-size:13px;color:#e0e0e0;font-family:Arial,sans-serif;margin-bottom:12px">
     <div style="font-size:12px;color:#aaa;margin-bottom:10px">Frais HDV${fraisEstimes?' estimés':''} : ${fmt(fraisHdv)} k</div>
-    ${fraisEstimes?`<label for="modal-frais-hdv" style="font-size:12px;color:#aaa;display:block;margin-bottom:6px">Total réellement payé (facultatif, remplace l’estimation)</label>
-    <input id="modal-frais-hdv" type="number" min="0" step="1" placeholder="Total des frais depuis la mise en vente" style="width:100%;background:#0f0f1a;border:1px solid #333;border-radius:6px;padding:8px 10px;margin-bottom:12px">`:''}
+    <label for="modal-frais-hdv" style="font-size:12px;color:#aaa;display:block;margin-bottom:6px">Total réellement payé (facultatif, remplace le total ci-dessus)</label>
+    <input id="modal-frais-hdv" type="number" min="0" step="1" placeholder="Total des frais depuis la mise en vente" style="width:100%;background:#0f0f1a;border:1px solid #333;border-radius:6px;padding:8px 10px;margin-bottom:12px">
     <label style="font-size:12px;color:#aaa;display:block;margin-bottom:6px">Commentaire <span style="color:#555">(optionnel)</span></label>
     <input id="modal-commentaire-vendu" type="text" placeholder="ex : vendu en 2 jours..." style="width:100%;background:#0f0f1a;border:1px solid #333;border-radius:6px;padding:8px 10px;font-size:13px;color:#e0e0e0;font-family:Arial,sans-serif;margin-bottom:16px" autofocus>
     <div style="display:flex;gap:8px">
@@ -1567,8 +1567,10 @@ function confirmerVendu(id){
   const prixFinal=(!isNaN(prixFinalRaw)&&prixFinalRaw>0)?prixFinalRaw:v.prixVente;
   const commentaire=(document.getElementById('modal-commentaire-vendu')?.value||'').trim();
   let {fraisHdv,fraisEstimes}=fraisHdvVente(v);
-  const totalSaisi=document.getElementById('modal-frais-hdv')?.value?.trim();
-  if(fraisEstimes&&totalSaisi){
+  const champFrais=document.getElementById('modal-frais-hdv');
+  if(champFrais?.validity.badInput){showToast('⚠ Total des frais invalide.');return;}
+  const totalSaisi=champFrais?.value.trim();
+  if(totalSaisi){
     const total=lireFraisHdv(totalSaisi);
     if(total===null){showToast('⚠ Total des frais invalide.');return;}
     fraisHdv=total;
