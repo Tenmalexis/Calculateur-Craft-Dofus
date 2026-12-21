@@ -1385,7 +1385,7 @@ function renderSaves(){
 // ========== EXPORT / IMPORT ==========
 function exportSaves(){
   const backup={version:4,exportedAt:new Date().toISOString(),saves,dossiers,histoVentes,ventesEnCours,resourcePrices};
-  if(saves.length===0&&histoVentes.length===0){showToast('⚠ Aucune donnée à exporter','#f39c12','#2a1a00','#f39c12');return;}
+  if(saves.length===0&&histoVentes.length===0&&ventesEnCours.length===0&&dossiers.length===0&&!Object.keys(resourcePrices).length){showToast('⚠ Aucune donnée à exporter','#f39c12','#2a1a00','#f39c12');return;}
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
@@ -1406,7 +1406,7 @@ function importSaves(input){
         if(Array.isArray(data.ventesEnCours)){data.ventesEnCours.forEach(v=>{if(!ventesEnCours.some(x=>x.id===v.id))ventesEnCours.unshift(v);});localStorage.setItem('dofus_ventes_en_cours',JSON.stringify(ventesEnCours));}
         if(Array.isArray(data.histoVentes)){data.histoVentes.forEach(h=>{if(!histoVentes.find(x=>x.id===h.id))histoVentes.unshift(h);});localStorage.setItem('dofus_histo_ventes',JSON.stringify(histoVentes));}
         if(data.resourcePrices&&typeof data.resourcePrices==='object'){Object.assign(resourcePrices,data.resourcePrices);localStorage.setItem('dofus_resource_prices',JSON.stringify(resourcePrices));}
-        renderSaves();
+        renderSaves();renderVentes();renderHisto();
         showToast(`✅ Importé : ${data.saves?.length||0} craft(s), ${data.histoVentes?.length||0} vente(s), ${data.dossiers?.length||0} dossier(s)`);
       }else if(Array.isArray(data)){
         data.forEach(s=>{const ex=saves.findIndex(x=>x.id===s.id);if(ex>=0){saves[ex]=s;}else{saves.unshift(s);}});
@@ -1436,6 +1436,33 @@ function switchTab(tab){
   if(tab==='histo')renderHisto();
 }
 
+// Les frais sont payés lors des opérations HDV, pas lors de la vente.
+function lireFraisHdv(valeur){
+  const saisie=String(valeur??'').trim();
+  if(!/^[0-9][0-9 \u00a0\u202f]*$/.test(saisie))return null;
+  const montant=Number(saisie.replace(/\s/g,''));
+  return Number.isSafeInteger(montant)?montant:null;
+}
+
+function fraisHdvVente(v){
+  if(Number.isFinite(v.fraisHdv)&&v.fraisHdv>=0){
+    return {fraisHdv:v.fraisHdv,fraisEstimes:v.fraisEstimes!==false};
+  }
+  // Anciens enregistrements : aucun total payé n'est connu.
+  return {fraisHdv:v.prixVente*0.02,fraisEstimes:true};
+}
+
+function bilanVente(prix,cout,frais){
+  const profit=prix-cout-frais;
+  return {profit,pct:cout>0?profit/cout*100:null};
+}
+
+function prochainIdVente(liste){
+  let id=Date.now();
+  while(liste.some(ligne=>ligne.id===id))id++;
+  return id;
+}
+
 function mettreEnVente(){
   const equipName=document.getElementById('equip-name').value.trim();
   if(!equipName){alert("Entre d'abord le nom de l'équipement.");document.getElementById('equip-name').focus();return;}
@@ -1445,10 +1472,15 @@ function mettreEnVente(){
   const coutCraft=rows.reduce((s,r)=>s+r.qty*r.prix,0);
   const runes=Math.max(0,parseFloat(document.getElementById('cout-runes').value)||0);
   const cout=coutCraft+runes;
-  const TAXE=0.02;const net=hdvV*(1-TAXE);const profit=net-cout;const pct=cout>0?(profit/cout*100):null;
+  const saisie=prompt("Frais de mise en vente payés en jeu (kamas). Laisse vide pour une estimation à 2 %, ou saisis 0 si aucun frais n'a été payé.",'');
+  if(saisie===null)return;
+  const fraisEstimes=saisie.trim()==='';
+  const fraisHdv=fraisEstimes?hdvV*0.02:lireFraisHdv(saisie);
+  if(fraisHdv===null){showToast('⚠ Saisis un montant entier positif ou nul.');return;}
+  const {profit,pct}=bilanVente(hdvV,cout,fraisHdv);
   const equipImgEl=document.getElementById('equip-img');
   const equipImgSrc=equipImgEl.classList.contains('visible')?equipImgEl.src:'';
-  const entry={id:Date.now(),dateDebut:new Date().toLocaleDateString('fr-FR'),ts:Date.now(),name:equipName,equipImg:equipImgSrc,prixVente:hdvV,cout,coutCraft,runes,rows:rows.map(r=>({...r})),profit,pct};
+  const entry={id:prochainIdVente(ventesEnCours),dateDebut:new Date().toLocaleDateString('fr-FR'),ts:Date.now(),name:equipName,equipImg:equipImgSrc,prixVente:hdvV,cout,coutCraft,runes,rows:rows.map(r=>({...r})),fraisHdv,fraisEstimes,profit,pct};
   ventesEnCours.unshift(entry);
   localStorage.setItem('dofus_ventes_en_cours',JSON.stringify(ventesEnCours));
   showToast('\uD83C\uDFF7\uFE0F "'+equipName+'" mis en vente !');
@@ -1463,16 +1495,17 @@ function renderVentes(){
     const imgHtml=v.equipImg?`<img src="${v.equipImg}" style="width:40px;height:40px;object-fit:contain;border-radius:6px;background:#0f0f1a;border:1px solid #2a2a4a;flex-shrink:0" onerror="this.style.display='none'">`:`<div style="width:40px;height:40px;border-radius:6px;background:#12122a;border:1px solid #2a2a4a;flex-shrink:0"></div>`;
     const pctStr=v.pct!=null?`${v.pct>=0?'+':''}${v.pct.toFixed(1)}%`:'--';
     const pctColor=v.pct===null?'#555':(v.pct>=0?'#2ecc71':'#e74c3c');
+    const {fraisHdv,fraisEstimes}=fraisHdvVente(v);
     const profitColor=v.profit>=0?'#2ecc71':'#e74c3c';
     return `<div style="display:flex;align-items:center;gap:10px;padding:12px;background:#12122a;border-radius:8px;margin-bottom:8px;border:1px solid #2a2a4a">
       ${imgHtml}
       <div style="flex:1;min-width:0">
         <div style="font-size:14px;font-weight:bold;color:#e0e0e0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${v.name}</div>
-        <div style="font-size:11px;color:#f0f1f4;margin-top:2px">Mis en vente le ${v.dateDebut} &middot; Craft : ${fmt(v.coutCraft??(v.cout-(v.runes||0)))} k${v.runes?' · Runes FM : '+fmt(v.runes)+' k':''} · Coût total : ${fmt(v.cout)} k</div>
+        <div style="font-size:11px;color:#f0f1f4;margin-top:2px">Mis en vente le ${v.dateDebut} &middot; Craft : ${fmt(v.coutCraft??(v.cout-(v.runes||0)))} k${v.runes?' · Runes FM : '+fmt(v.runes)+' k':''} · Coût avant frais : ${fmt(v.cout)} k · Frais HDV${fraisEstimes?' estimés':''} : ${fmt(fraisHdv)} k</div>
         <div style="font-size:12px;margin-top:4px">
           <span style="color:#f39c12">Prix HDV : </span><input type="number" min="1" step="1" value="${v.prixVente}" aria-label="Modifier le prix HDV de ${escapeCraftHtml(v.name)}" title="Modifier le prix de vente en cours (Entrée ou sortie du champ pour enregistrer)" onchange="modifierPrixVente(${v.id},this.value)" onkeydown="if(event.key==='Enter')this.blur()" style="display:inline-block;width:132px;padding:5px 7px;font-weight:bold;border-color:#f4b400!important;color:#f4b400!important"> <span style="color:#f39c12">k</span>
           <span style="color:#555;margin:0 6px">|</span>
-          <span style="color:${profitColor}">Profit : ${v.profit>=0?'+':''}${fmt(v.profit)} k</span>
+          <span style="color:${profitColor}">Profit${fraisEstimes?' estimé':''} : ${v.profit>=0?'+':''}${fmt(v.profit)} k</span>
           <span style="color:#555;margin:0 6px">|</span>
           <span style="color:${pctColor}">${pctStr}</span>
         </div>
@@ -1489,9 +1522,16 @@ function modifierPrixVente(id,nouveauPrix){
   const v=ventesEnCours.find(x=>x.id===id);if(!v)return;
   const prix=Number(nouveauPrix);
   if(!Number.isFinite(prix)||prix<=0){showToast('⚠ Prix de vente invalide','#f39c12','#2a1a00','#f39c12');renderVentes();return;}
+  if(prix===v.prixVente)return;
+  const saisie=prompt("Frais réellement payés pour ce changement en jeu (kamas). Saisis 0 si tu corriges seulement la saisie ou n'as payé aucun frais. Annuler conserve l'ancien prix.",'');
+  if(saisie===null){renderVentes();return;}
+  const fraisAjoutes=lireFraisHdv(saisie);
+  if(fraisAjoutes===null){showToast('⚠ Saisis un montant entier positif ou nul.');renderVentes();return;}
+  const precedent=fraisHdvVente(v);
   v.prixVente=prix;
-  v.profit=prix*0.98-v.cout;
-  v.pct=v.cout>0?v.profit/v.cout*100:null;
+  v.fraisHdv=precedent.fraisHdv+fraisAjoutes;
+  v.fraisEstimes=precedent.fraisEstimes;
+  Object.assign(v,bilanVente(prix,v.cout,v.fraisHdv));
   localStorage.setItem('dofus_ventes_en_cours',JSON.stringify(ventesEnCours));
   renderVentes();
   showToast('✓ Prix HDV mis à jour, vente toujours en cours');
@@ -1500,13 +1540,17 @@ function modifierPrixVente(id,nouveauPrix){
 function venduClicked(id){
   const v=ventesEnCours.find(x=>x.id===id);if(!v)return;
   const old=document.getElementById('modal-vendu');if(old)old.remove();
+  const {fraisHdv,fraisEstimes}=fraisHdvVente(v);
   const modal=document.createElement('div');modal.id='modal-vendu';
   modal.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
   modal.innerHTML=`<div style="background:#1a1a2e;border:1px solid #2a2a4a;border-radius:12px;padding:24px;width:100%;max-width:440px;box-shadow:0 8px 32px rgba(0,0,0,0.8)">
     <div style="font-size:14px;font-weight:bold;color:#e0e0e0;margin-bottom:4px">OK Confirmer la vente</div>
     <div style="font-size:12px;color:#666;margin-bottom:16px">${v.name} &mdash; mis en vente a ${fmt(v.prixVente)} k &middot; cout craft : ${fmt(v.cout)} k</div>
-    <label style="font-size:12px;color:#aaa;display:block;margin-bottom:6px">Prix de vente final <span style="color:#555">(laisser vide = conserver le prix initial)</span></label>
+    <label style="font-size:12px;color:#aaa;display:block;margin-bottom:6px">Prix de vente final <span style="color:#555">(laisser vide = conserver le dernier prix saisi)</span></label>
     <input id="modal-prix-final" type="number" placeholder="${v.prixVente}" value="${v.prixVente}" style="width:100%;background:#0f0f1a;border:1px solid #333;border-radius:6px;padding:8px 10px;font-size:13px;color:#e0e0e0;font-family:Arial,sans-serif;margin-bottom:12px">
+    <div style="font-size:12px;color:#aaa;margin-bottom:10px">Frais HDV${fraisEstimes?' estimés':''} : ${fmt(fraisHdv)} k</div>
+    ${fraisEstimes?`<label for="modal-frais-hdv" style="font-size:12px;color:#aaa;display:block;margin-bottom:6px">Total réellement payé (facultatif, remplace l’estimation)</label>
+    <input id="modal-frais-hdv" type="number" min="0" step="1" placeholder="Total des frais depuis la mise en vente" style="width:100%;background:#0f0f1a;border:1px solid #333;border-radius:6px;padding:8px 10px;margin-bottom:12px">`:''}
     <label style="font-size:12px;color:#aaa;display:block;margin-bottom:6px">Commentaire <span style="color:#555">(optionnel)</span></label>
     <input id="modal-commentaire-vendu" type="text" placeholder="ex : vendu en 2 jours..." style="width:100%;background:#0f0f1a;border:1px solid #333;border-radius:6px;padding:8px 10px;font-size:13px;color:#e0e0e0;font-family:Arial,sans-serif;margin-bottom:16px" autofocus>
     <div style="display:flex;gap:8px">
@@ -1522,9 +1566,17 @@ function confirmerVendu(id){
   const prixFinalRaw=parseFloat(document.getElementById('modal-prix-final')?.value);
   const prixFinal=(!isNaN(prixFinalRaw)&&prixFinalRaw>0)?prixFinalRaw:v.prixVente;
   const commentaire=(document.getElementById('modal-commentaire-vendu')?.value||'').trim();
+  let {fraisHdv,fraisEstimes}=fraisHdvVente(v);
+  const totalSaisi=document.getElementById('modal-frais-hdv')?.value?.trim();
+  if(fraisEstimes&&totalSaisi){
+    const total=lireFraisHdv(totalSaisi);
+    if(total===null){showToast('⚠ Total des frais invalide.');return;}
+    fraisHdv=total;
+    fraisEstimes=false;
+  }
+  const {profit,pct}=bilanVente(prixFinal,v.cout,fraisHdv);
   document.getElementById('modal-vendu')?.remove();
-  const TAXE=0.02;const net=prixFinal*(1-TAXE);const profit=net-v.cout;const pct=v.cout>0?(profit/v.cout*100):null;
-  const entry={id:Date.now(),date:new Date().toLocaleDateString('fr-FR'),ts:Date.now(),name:v.name,equipImg:v.equipImg,commentaire,prixVente:prixFinal,cout:v.cout,coutCraft:v.coutCraft??v.cout-(v.runes||0),runes:v.runes||0,profit,pct};
+  const entry={id:prochainIdVente(histoVentes),date:new Date().toLocaleDateString('fr-FR'),ts:Date.now(),name:v.name,equipImg:v.equipImg,commentaire,prixVente:prixFinal,cout:v.cout,coutCraft:v.coutCraft??v.cout-(v.runes||0),runes:v.runes||0,fraisHdv,fraisEstimes,profit,pct};
   histoVentes.unshift(entry);localStorage.setItem('dofus_histo_ventes',JSON.stringify(histoVentes));
   ventesEnCours=ventesEnCours.filter(x=>x.id!==id);localStorage.setItem('dofus_ventes_en_cours',JSON.stringify(ventesEnCours));
   showToast('OK Vente de "'+v.name+'" enregistree dans l\'historique !');
@@ -1575,6 +1627,7 @@ function renderHisto(){
   if(!tbody)return;
   if(histoVentes.length===0){tbody.innerHTML='';if(empty)empty.style.display='block';if(stats)stats.innerHTML='';return;}
   if(empty)empty.style.display='none';
+  const contientEstimes=histoVentes.some(e=>e.fraisEstimes!==false);
   const totalProfit=histoVentes.reduce((s,e)=>s+e.profit,0);
   const totalVentes=histoVentes.reduce((s,e)=>s+e.prixVente,0);
   const ventesAvecPct=histoVentes.filter(e=>e.pct!==null);
@@ -1585,7 +1638,7 @@ function renderHisto(){
       <div style="font-size:16px;font-weight:bold;color:#e0e0e0">${fmt(totalVentes)} k</div>
     </div>
     <div style="background:#12122a;border:1px solid #2a2a4a;border-radius:8px;padding:10px 12px">
-      <div style="font-size:10px;color:#666;margin-bottom:4px">Profit cumule</div>
+      <div style="font-size:10px;color:#666;margin-bottom:4px">Profit cumulé${contientEstimes?' (incl. estimations)':''}</div>
       <div style="font-size:16px;font-weight:bold;color:${totalProfit>=0?'#2ecc71':'#e74c3c'}">${totalProfit>=0?'+':''}${fmt(totalProfit)} k</div>
     </div>
     <div style="background:#12122a;border:1px solid #2a2a4a;border-radius:8px;padding:10px 12px">
@@ -1596,8 +1649,9 @@ function renderHisto(){
     const groupes={};
     histoVentes.forEach(e=>{
       const key=e.name.toLowerCase().trim();
-      if(!groupes[key])groupes[key]={name:e.name,equipImg:e.equipImg,count:0,totalVentes:0,totalCout:0,totalProfit:0,pcts:[]};
+      if(!groupes[key])groupes[key]={name:e.name,equipImg:e.equipImg,count:0,totalVentes:0,totalCout:0,totalProfit:0,pcts:[],estime:false};
       groupes[key].count++;groupes[key].totalVentes+=e.prixVente;groupes[key].totalCout+=e.cout;groupes[key].totalProfit+=e.profit;
+      if(e.fraisEstimes!==false)groupes[key].estime=true;
       if(e.pct!==null)groupes[key].pcts.push(e.pct);
     });
     let lignes=Object.values(groupes);
@@ -1615,7 +1669,7 @@ function renderHisto(){
         <td class="td-commentaire" style="font-size:12px;color:#555">--</td>
         <td style="font-size:13px;text-align:right;white-space:nowrap;color:#f39c12">${fmt(g.totalVentes)} k</td>
         <td class="td-cout" style="font-size:13px;text-align:right;white-space:nowrap;color:#aaa">${fmt(g.totalCout)} k</td>
-        <td style="font-size:13px;text-align:right;white-space:nowrap;font-weight:bold;color:${pctColor}">${pctStr} <span style="color:${profitColor};font-size:12px">(${g.totalProfit>=0?'+':''}${fmt(g.totalProfit)} k)</span></td>
+        <td style="font-size:13px;text-align:right;white-space:nowrap;font-weight:bold;color:${pctColor}">${pctStr} <span style="color:${profitColor};font-size:12px">(${g.totalProfit>=0?'+':''}${fmt(g.totalProfit)} k)</span>${g.estime?' <small title="Inclut des frais estimés">estim.</small>':''}</td>
         <td style="text-align:center;padding:8px 6px"></td>
       </tr>`;
     }).join('');
@@ -1635,7 +1689,7 @@ function renderHisto(){
         <td class="td-commentaire" style="font-size:12px">${commentHtml}</td>
         <td style="font-size:13px;text-align:right;white-space:nowrap;color:#f39c12">${fmt(e.prixVente)} k</td>
         <td class="td-cout" style="font-size:13px;text-align:right;white-space:nowrap;color:#aaa">${fmt(e.cout)} k</td>
-        <td style="font-size:13px;text-align:right;white-space:nowrap;font-weight:bold;color:${pctColor}">${pctStr} <span style="color:${profitColor};font-size:12px">(${e.profit>=0?'+':''}${fmt(e.profit)} k)</span></td>
+        <td style="font-size:13px;text-align:right;white-space:nowrap;font-weight:bold;color:${pctColor}">${pctStr} <span style="color:${profitColor};font-size:12px">(${e.profit>=0?'+':''}${fmt(e.profit)} k)</span>${e.fraisEstimes!==false?' <small title="Historique des frais incomplet">estim.</small>':''}${Number.isFinite(e.fraisHdv)?`<div style="font-size:10px;color:#aaa">Frais : ${fmt(e.fraisHdv)} k</div>`:''}</td>
         <td style="text-align:center;padding:8px 6px"><button class="del-btn" onclick="deleteHistoEntry(${e.id})" style="color:#555;font-size:14px">x</button></td>
       </tr>`;
     }).join('');
